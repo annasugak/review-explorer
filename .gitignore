@@ -1,0 +1,5 @@
+nlp_venv/
+.venv/
+__pycache__/
+data/
+*.gguf
