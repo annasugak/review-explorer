@@ -9,19 +9,18 @@ A tool to search and explore Goodreads book reviews by topic and reader opinions
 - Why I chose it: people describe plots, characters, and their impressions in many different ways, which is useful for comparing simple keyword search with semantic search later.
 
 ## Setup
-
-Clone the repository and open the folder:
+Clone the repository and open the project folder:
 
     git clone https://github.com/annasugak/review-explorer.git
     cd review-explorer
 
-Create a virtual environment and install the dependencies:
+Create a virtual environment and install the required packages:
 
     python3 -m venv nlp_venv
     source nlp_venv/bin/activate
     pip install -r requirements.txt
 
-Download and filter the corpus into `data/reviews.csv`:
+Download and filter the corpus locally (saves `data/reviews.csv`):
 
     python load_corpus.py
 
