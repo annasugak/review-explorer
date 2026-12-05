@@ -4,7 +4,9 @@ A tool to search and explore Goodreads book reviews by topic and reader opinions
 
 ## Corpus
 
-The dataset comes from [Goodreads book reviews (`dhmeltzer/goodreads_train`) on Hugging Face](https://huggingface.co/datasets/dhmeltzer/goodreads_train) (no license is mentioned on the dataset page). From the 900,000 available reviews, I selected 10,000 English reviews that have a rating (`rating >= 1`) and at least 50 words. I chose book reviews because people describe plots, characters, and their impressions in many different ways, which is useful for comparing simple keyword search with semantic search later.
+- Source: [Goodreads book reviews (`dhmeltzer/goodreads_train`) on Hugging Face](https://huggingface.co/datasets/dhmeltzer/goodreads_train) (no license is mentioned on the dataset page)
+- Size: 10,000 documents (random subsample of the 900,000 reviews, with a rating >= 1 and at least 50 words)
+- Why I chose it: people describe plots, characters, and their impressions in many different ways, which is useful for comparing simple keyword search with semantic search later.
 
 ## Setup
 
@@ -23,6 +25,15 @@ Download and filter the corpus into `data/reviews.csv`:
 
     python load_corpus.py
 
+Run the baseline search:
+
+    python baseline_search.py "your query"
+
+Check the local LLM (requires Ollama and the qwen2.5:1.5b model):
+
+    ollama pull qwen2.5:1.5b
+    python llm_check.py
+
 ## Week 1 Progress
 
-Set up the Git repository, Python virtual environment, and data loading script to save 10,000 Goodreads reviews locally.
+This week I set up a Git repository, a Python virtual environment, and a .gitignore file. I chose Goodreads book reviews from Hugging Face and kept a random sample of 10,000 reviews with a rating and at least 50 words (2,719,649 tokens, 271 tokens per review on average). I built a TF-IDF baseline search with cosine similarity and ran a local LLM (qwen2.5:1.5b) from Python with Ollama; my good and bad queries and the time capsule question are in notes/week_1.md. During the work, I moved my project folder to make it easier to organise, and then I got "ModuleNotFoundError: No module named 'sklearn'", because the virtual environment still pointed to the old folder. I fixed it by creating a new virtual environment inside the project folder.
